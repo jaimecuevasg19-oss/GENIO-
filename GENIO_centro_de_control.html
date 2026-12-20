@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>GENIO · Centro de control</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#142740;--blue:#36a5ff;--cyan:#62e5ff;--muted:#9bb0c8;--line:#243b56;--white:#edf6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#15365a 0,#07111f 42%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:22px 18px 14px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+.brand{font-size:25px;font-weight:800;letter-spacing:3px}.brand span{color:var(--cyan)}.status{font-size:11px;color:#8ce5b5;border:1px solid #28634e;border-radius:20px;padding:6px 9px}
+main{max-width:760px;margin:auto;padding:8px 16px 100px}
+.hero{background:linear-gradient(145deg,#122b48,#0d1b2d);border:1px solid #285078;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 12px 40px #0005}
+.orb{width:94px;height:94px;margin:2px auto 13px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7deaff 0,#1686d8 28%,#0b2a50 65%,#07111f 70%);box-shadow:0 0 25px #269fff99, inset 0 0 20px #9aefff66;font-size:31px}
+h1{font-size:25px;margin:4px 0}.sub{color:#afc5dc;font-size:13px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:90px}
+.tile b{display:block;font-size:14px;margin:7px 0 3px}.tile small{color:var(--muted);font-size:11px}.emoji{font-size:21px}
+.section{display:none}.section.active{display:block}.section-title{font-size:20px;margin:22px 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.muted{color:var(--muted);font-size:12px}.app{padding:13px 0;border-bottom:1px solid var(--line)}.app:last-child{border:0}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,#168de8,#1765bd);color:white;font-weight:650}
+button.secondary{background:#1b3049;border:1px solid #34516f}button:active{transform:scale(.98)}
+input{width:100%;background:#091727;color:var(--white);border:1px solid #35516d;border-radius:11px;padding:12px;outline:none}
+.formrow{display:flex;gap:8px}.formrow input{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#081321ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#9eb4cc;padding:7px 5px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}
+nav button.active{color:var(--cyan);background:#12304c}
+nav span{font-size:18px}
+.tag{font-size:10px;color:#ffd98b;background:#4b3717;padding:4px 7px;border-radius:20px}
+.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.task input{width:auto}
+.notice{border-left:3px solid var(--blue);padding:10px 12px;background:#0b1a2b;border-radius:8px;margin:9px 0;font-size:13px}
+footer{text-align:center;color:#7188a2;font-size:10px;padding:20px 0}
+@media(min-width:600px){main{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ <span>GENIO</span></div><div class="status">● PROTOTIPO LOCAL</div></header>
+<main>
+<section id="inicio" class="section active">
+ <div class="hero"><div class="orb">✦</div><h1>Hola, soy GENIO</h1><p class="sub">Tu centro de control personal está listo.</p></div>
+ <h2 class="section-title">Tu centro de control</h2>
+ <div class="grid">
+  <div class="tile" onclick="show('apps')"><div class="emoji">📱</div><b>Aplicaciones</b><small>Gestiona tus conexiones</small></div>
+  <div class="tile" onclick="show('avisos')"><div class="emoji">🔔</div><b>Notificaciones</b><small>Revisa avisos de ejemplo</small></div>
+  <div class="tile" onclick="show('agenda')"><div class="emoji">🗓️</div><b>Agenda</b><small>Tus tareas pendientes</small></div>
+  <div class="tile" onclick="show('resumen')"><div class="emoji">🌙</div><b>Resumen nocturno</b><small>Prepara el cierre del día</small></div>
+ </div>
+ <div class="card"><div class="row"><b>Estado del proyecto</b><span class="tag">Primera versión</span></div><p class="muted">Esta versión guarda tus tareas y preferencias en este dispositivo. Todavía no lee notificaciones reales ni conecta cuentas.</p></div>
+</section>
+<section id="apps" class="section">
+ <h2 class="section-title">Aplicaciones</h2><p class="muted">Activa las aplicaciones que quieres preparar para futuras conexiones.</p>
+ <div class="card" id="appList"></div>
+ <p class="muted">Los interruptores guardan tu selección; no conceden acceso a las cuentas ni activan una conexión real.</p>
+</section>
+<section id="avisos" class="section">
+ <h2 class="section-title">Notificaciones</h2><div class="card"><b>Vista de demostración</b><p class="muted">Estos avisos son ejemplos para probar el diseño. GENIO aún no recibe notificaciones del móvil.</p>
+ <div class="notice">📧 Gmail · Ejemplo de correo pendiente</div><div class="notice">💬 WhatsApp · Ejemplo de mensaje recibido</div><div class="notice">⚽ LaLiga Fantasy · Ejemplo de aviso del juego</div></div>
+</section>
+<section id="agenda" class="section">
+ <h2 class="section-title">Mi agenda</h2><div class="card"><b>Añadir una tarea</b><div class="formrow" style="margin-top:10px"><input id="taskInput" placeholder="Ej. Repasar inglés"><button onclick="addTask()">Añadir</button></div><div id="taskList" style="margin-top:12px"></div></div>
+</section>
+<section id="resumen" class="section">
+ <h2 class="section-title">Resumen nocturno</h2><div class="card"><div class="emoji">🌙</div><h3>Tu día, de un vistazo</h3><p class="muted">Aquí podrás consultar un resumen de tareas y avisos cuando incorporemos las conexiones reales.</p><div class="row"><span>Tareas guardadas</span><b id="taskCount">0</b></div><div class="row" style="margin-top:12px"><span>Aplicaciones seleccionadas</span><b id="appCount">0</b></div><button style="margin-top:17px" onclick="refreshSummary()">Actualizar resumen</button><p class="muted" id="summaryMsg"></p></div>
+</section>
+<footer>GENIO · Prototipo inicial · Tus datos de tareas se guardan en este navegador.</footer>
+</main>
+<nav>
+<button class="active" data-page="inicio" onclick="show('inicio',this)"><span>⌂</span>Inicio</button>
+<button data-page="apps" onclick="show('apps',this)"><span>▦</span>Apps</button>
+<button data-page="avisos" onclick="show('avisos',this)"><span>♧</span>Avisos</button>
+<button data-page="agenda" onclick="show('agenda',this)"><span>☷</span>Agenda</button>
+<button data-page="resumen" onclick="show('resumen',this)"><span>◷</span>Resumen</button>
+</nav>
+<script>
+const appNames=['Gmail','WhatsApp','Instagram','LaLiga Fantasy','Otras aplicaciones'];
+let selected=JSON.parse(localStorage.getItem('genioApps')||'["Gmail","WhatsApp","Instagram","LaLiga Fantasy"]');
+let tasks=JSON.parse(localStorage.getItem('genioTasks')||'[]');
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='resumen')refreshSummary();window.scrollTo(0,0)}
+function renderApps(){document.getElementById('appList').innerHTML=appNames.map(n=>`<div class="app row"><div><b>${n}</b><div class="muted">Pendiente de conexión real</div></div><input aria-label="Seleccionar ${n}" type="checkbox" style="width:22px;height:22px;accent-color:#36a5ff" ${selected.includes(n)?'checked':''} onchange="toggleApp('${n}',this.checked)"></div>`).join('')}
+function toggleApp(n,on){selected=on?[...new Set([...selected,n])]:selected.filter(x=>x!==n);localStorage.setItem('genioApps',JSON.stringify(selected))}
+function renderTasks(){document.getElementById('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="checkTask(${i},this.checked)"><span style="${t.done?'text-decoration:line-through;color:#8296ac':''};flex:1">${escapeHtml(t.text)}</span><button class="secondary" style="padding:6px 9px" onclick="deleteTask(${i})">×</button></div>`).join(''):'<p class="muted">Todavía no tienes tareas. Añade la primera arriba.</p>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(){const el=document.getElementById('taskInput'),v=el.value.trim();if(!v)return;tasks.push({text:v,done:false});localStorage.setItem('genioTasks',JSON.stringify(tasks));el.value='';renderTasks();refreshSummary()}
+function checkTask(i,v){tasks[i].done=v;localStorage.setItem('genioTasks',JSON.stringify(tasks));renderTasks();refreshSummary()}
+function deleteTask(i){tasks.splice(i,1);localStorage.setItem('genioTasks',JSON.stringify(tasks));renderTasks();refreshSummary()}
+function refreshSummary(){document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length+' pendientes';document.getElementById('appCount').textContent=selected.length;document.getElementById('summaryMsg').textContent='Resumen actualizado en este dispositivo. No incluye notificaciones reales.'}
+renderApps();renderTasks();refreshSummary();
+</script>
+</body></html>
