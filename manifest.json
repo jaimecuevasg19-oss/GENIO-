@@ -1,10 +1,21 @@
+
 {
   "name": "GENIO - Asistente Personal",
   "short_name": "GENIO",
+  "description": "Tu asistente personal de inteligencia artificial",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080d1a",
-  "theme_color": "#080d1a"
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "icons": [
+    {
+      "src": "./genio-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
+
