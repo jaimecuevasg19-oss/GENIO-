@@ -95,4 +95,12 @@ function deleteTask(i){tasks.splice(i,1);localStorage.setItem('genioTasks',JSON.
 function refreshSummary(){document.getElementById('taskCount').textContent=tasks.filter(t=>!t.done).length+' pendientes';document.getElementById('appCount').textContent=selected.length;document.getElementById('summaryMsg').textContent='Resumen actualizado en este dispositivo. No incluye notificaciones reales.'}
 renderApps();renderTasks();refreshSummary();
 </script>
-</body></html>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("GENIO preparado"))
+      .catch(error => console.error("Error:", error));
+  });
+}
+</script></body></html>
