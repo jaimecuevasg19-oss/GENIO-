@@ -1,1 +1,10 @@
-
+{
+  "name": "GENIO - Asistente Personal",
+  "short_name": "GENIO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a"
+}
