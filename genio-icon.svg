@@ -1,0 +1,60 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00eaff"/>
+      <stop offset="100%" stop-color="#0066ff"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="#050914"/>
+
+  <g fill="none" stroke="url(#blue)"
+     stroke-width="5" filter="url(#glow)">
+
+    <circle cx="256" cy="256" r="220"/>
+    <circle cx="256" cy="256" r="195" opacity=".65"/>
+
+    <path d="M256 36 A220 220 0 0 1 420 110"/>
+    <path d="M476 256 A220 220 0 0 1 400 420"/>
+    <path d="M256 476 A220 220 0 0 1 90 400"/>
+    <path d="M36 256 A220 220 0 0 1 110 90"/>
+
+    <path d="M120 185 H392 L420 215"/>
+    <path d="M92 297 H420"/>
+  </g>
+
+  <text x="256" y="278"
+        text-anchor="middle"
+        font-family="Arial, sans-serif"
+        font-size="76"
+        font-weight="bold"
+        letter-spacing="5"
+        fill="#00dfff"
+        filter="url(#glow)">GENIO</text>
+
+  <g stroke="#00dfff" stroke-width="7"
+     stroke-linecap="round" filter="url(#glow)">
+
+    <path d="M155 365 V355"/>
+    <path d="M185 365 V340"/>
+    <path d="M215 365 V325"/>
+    <path d="M245 365 V305"/>
+    <path d="M256 365 V285"/>
+    <path d="M267 365 V305"/>
+    <path d="M297 365 V325"/>
+    <path d="M327 365 V340"/>
+    <path d="M357 365 V355"/>
+
+  </g>
+</svg>
